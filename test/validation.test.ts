@@ -1,7 +1,9 @@
 import {describe, expect, it} from 'vitest';
 import {buildBusinessId, FiBusinessId, FiBusinessIdError, getBaseId, getMultiplier, isValidBusinessId} from '../src';
 
-type CustomBrand = {__T: 'FiBusinessId'};
+interface CustomBrand {
+	__T: 'FiBusinessId';
+}
 
 describe('test business ID', () => {
 	describe('test build business ID', () => {
@@ -14,7 +16,7 @@ describe('test business ID', () => {
 		it('should fail to build broken business ID', () => {
 			expect(() => buildBusinessId('ASD')).to.throw(FiBusinessIdError, 'Type or syntax is not valid');
 			expect(buildBusinessId.bind(null, -1)).to.throw(FiBusinessIdError, 'Type or syntax is not valid');
-			expect(buildBusinessId.bind(null, 10000000)).to.throw(FiBusinessIdError, 'Type or syntax is not valid');
+			expect(buildBusinessId.bind(null, 10_000_000)).to.throw(FiBusinessIdError, 'Type or syntax is not valid');
 			expect(buildBusinessId.bind(null, null)).to.throw(FiBusinessIdError, 'Type or syntax is not valid');
 		});
 	});

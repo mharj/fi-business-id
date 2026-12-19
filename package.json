@@ -20,7 +20,8 @@
         "build": "tsdown src/index.ts --sourcemap --format cjs,esm --dts --clean",
         "prepublishOnly": "npm run build",
         "test": "vitest test --run --no-isolate --coverage",
-        "lint": "biome check",
+        "lint": "oxlint",
+        "format": "oxfmt --write",
         "validate": "tsc --noEmit"
     },
     "repository": "github:mharj/fi-business-id",
@@ -37,14 +38,16 @@
     },
     "homepage": "https://github.com/mharj/fi-business-id#readme",
     "devDependencies": {
-        "@biomejs/biome": "^2.5.15",
-        "@types/node": "^25.9.9",
-        "@vitest/coverage-v8": "^5.0.5",
+        "@types/node": "^25.9.13",
+        "@vitest/coverage-v8": "^5.1.2",
         "c8": "^12.0.0",
-        "tsdown": "^0.23.1",
-        "typescript": "^7.0.2",
-        "vite": "^8.3.4",
-        "vitest": "^5.0.5"
+        "lefthook": "^2.3.3",
+        "oxfmt": "^0.83.0",
+        "oxlint": "^1.98.0",
+        "tsdown": "^0.23.10",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.4",
+        "vitest": "^5.1.2"
     },
     "packageManager": "pnpm@12.4.2+sha512.08adc6613180275c7c9edada39dcf08c9c61ad4e7eaf330a4f3461f102b0f907423454d117f98e72d47fef0616070644d7bffc973a6a57f5090a6d7c368b07c9"
 }

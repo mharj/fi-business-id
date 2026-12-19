@@ -1,15 +1,14 @@
 const multipliers = [7, 9, 10, 5, 8, 4, 2];
 
-const businessIdPattern = /^\d{6,7}-\d$/;
-const idPattern = /^\d{7}$/;
+const businessIdPattern = /^\d{6,7}-\d$/u;
+const idPattern = /^\d{7}$/u;
 
-type Nullish<T> = T | null | undefined;
+type Nullish<Type> = Type | null | undefined;
 
 export class FiBusinessIdError extends TypeError {
 	public constructor(message: string) {
 		super(message);
 		this.name = 'FiBusinessIdError';
-		Error.captureStackTrace(this, this.constructor);
 	}
 }
 /**
@@ -101,7 +100,7 @@ function buildValidationError(value: unknown, reason: string): Error {
  * @since v0.0.6
  */
 export function getBaseId(businessId: FiBusinessId): string {
-	const baseId = businessId.split('-')[0];
+	const [baseId] = businessId.split('-');
 	if (!baseId) {
 		throw buildValidationError(businessId, 'No base ID found');
 	}
@@ -126,7 +125,7 @@ export function buildBusinessId<Brand = `${number}-${number}`>(idData: Nullish<s
 	if (!isFiBusinessIdBaseType(idData)) {
 		throw buildValidationError(idData, 'Type or syntax is not valid');
 	}
-	return `${idData}-${buildCheckSum(idData.split('').map((c) => parseInt(c, 10))).toString()}` as FiBusinessId<Brand>;
+	return `${idData}-${buildCheckSum(idData.split('').map((value) => Math.trunc(Number(value)))).toString()}` as FiBusinessId<Brand>;
 }
 
 /**

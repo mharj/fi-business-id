@@ -14,11 +14,11 @@ A Finnish Business ID consists of seven digits, a hyphen, and a checksum digit (
 ### javascript/typescript module
 
 ```typescript
-console.log(isValidBusinessId("1572860-0"));
+console.log(isValidBusinessId('1572860-0'));
 
-console.log(buildBusinessId("1572860"));
+console.log(buildBusinessId('1572860'));
 // Checks if a given value (string, null, undefined) is a valid Finnish Business ID and returns it with the correct type.
-const businessId: FiBusinessId = FiBusinessId("1572860-0");
+const businessId: FiBusinessId = FiBusinessId('1572860-0');
 ```
 
 ### Browser Module
@@ -28,12 +28,9 @@ const businessId: FiBusinessId = FiBusinessId("1572860-0");
 	<head></head>
 	<body>
 		<script type="module">
-			import {
-				buildBusinessId,
-				isValidBusinessId,
-			} from "https://unpkg.com/mharj-fi-business-id@latest/dist/index.mjs";
-			console.log(isValidBusinessId("1572860-0"));
-			console.log(buildBusinessId("1572860"));
+			import {buildBusinessId, isValidBusinessId} from 'https://unpkg.com/mharj-fi-business-id@latest/dist/index.mjs';
+			console.log(isValidBusinessId('1572860-0'));
+			console.log(buildBusinessId('1572860'));
 		</script>
 	</body>
 </html>
