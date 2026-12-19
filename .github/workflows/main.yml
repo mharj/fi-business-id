@@ -43,7 +43,7 @@ jobs:
 
       - name: Run linter checks
         if: env.HAVE_LINT_SCRIPT == 'true'
-        run: ${{ env.PACKAGE_MANAGER }} run lint --reporter=github
+        run: ${{ env.PACKAGE_MANAGER }} run lint --format=github
 
       - name: Run unit tests and code coverage
         if: env.HAVE_TEST_SCRIPT == 'true'
